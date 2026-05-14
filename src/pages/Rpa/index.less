@@ -1,0 +1,185 @@
+.rpa-page {
+  min-height: 100vh;
+}
+
+.rpa-sidebar {
+  height: 100vh;
+  padding: 0;
+  box-shadow: 2px 0 6px rgba(0, 21, 41, 10%);
+  background-color: #fff;
+  border-right: 1px solid #f0f0f0;
+
+  .sidebar-header {
+    margin: 0;
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+}
+
+/* 左侧菜单样式 - 匹配图片要求 */
+.rpa-sidebar .ant-menu {
+  background-color: #fff !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+.rpa-sidebar .ant-menu-item {
+  font-size: 14px !important;
+  color: #333 !important;
+  padding: 10px 16px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  height: 40px !important;
+  line-height: 40px !important;
+}
+
+.rpa-sidebar .ant-menu-item:hover {
+  background-color: #f0f2f5 !important;
+  color: #333 !important;
+}
+
+.rpa-sidebar .ant-menu-item-selected {
+  background-color: #e6f7ff !important;
+  color: #1890ff !important;
+  font-weight: 500 !important;
+}
+
+.rpa-sidebar .ant-menu-item-selected::after {
+  border-right: 3px solid #1890ff !important;
+}
+
+.rpa-sidebar .ant-menu-submenu-title {
+  font-size: 14px !important;
+  color: #333 !important;
+  padding: 10px 16px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  height: 40px !important;
+  line-height: 40px !important;
+}
+
+.rpa-sidebar .ant-menu-submenu-title:hover {
+  background-color: #f0f2f5 !important;
+  color: #333 !important;
+}
+
+.rpa-sidebar .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  color: #1890ff !important;
+  font-weight: 500 !important;
+}
+
+.rpa-sidebar .ant-menu-sub {
+  background-color: #fafafa !important;
+}
+
+.rpa-sidebar .ant-menu-sub .ant-menu-item {
+  padding-left: 32px !important;
+}
+
+.rpa-content-card {
+  min-height: 80vh;
+  overflow: auto;
+  padding: 5px;
+}
+
+/* 通用页面样式 */
+.page-header {
+  margin-bottom: 24px;
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 24px;
+
+    .stat-item {
+      text-align: center;
+
+      .stat-number {
+        font-size: 24px;
+        display: block;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        margin-top: 4px;
+      }
+    }
+  }
+}
+
+/* 过滤卡片样式 */
+.filter-card {
+  margin-bottom: 16px;
+
+  .filter-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* 机器人列表卡片样式 */
+.robot-list-card {
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .robot-table {
+    margin-bottom: 16px;
+  }
+
+  .pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+  }
+}
+
+/* 机器人名称样式 */
+.robot-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.robot-version {
+  background-color: #f0f0f0;
+}
+
+/* 任务管理页面样式 */
+.task-management-page,
+.process-management-page,
+.data-analysis-page,
+.system-settings-page {
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .task-content,
+  .process-content,
+  .analysis-content,
+  .settings-content {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stats-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+}

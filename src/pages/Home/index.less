@@ -1,0 +1,351 @@
+/* 加载状态 */
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+}
+
+/* 首页整体布局 */
+.homePage {
+  padding: 24px;
+}
+
+/* 欢迎区域 */
+.welcomeSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  color: white;
+
+  .welcomeText {
+    h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+  }
+
+  .createTaskButton {
+    background-color: white;
+    color: #4f46e5;
+    border: none;
+    font-weight: 500;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 90%);
+    }
+  }
+}
+
+/* 统计卡片 */
+.statsRow {
+  margin-bottom: 24px !important;
+}
+
+.statCard {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 6%);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.statCard:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 10%);
+  transform: translateY(-2px);
+}
+
+.statCard :global(.ant-card-body) {
+  padding: 20px;
+}
+
+.statContent {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.statIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.statInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.2;
+}
+
+.statSuffix {
+  font-size: 14px;
+  font-weight: 400;
+  color: #666;
+  margin-left: 2px;
+}
+
+.statTitle {
+  font-size: 14px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.statSubInfo {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+}
+
+/* 内容区域 */
+.contentRow {
+  margin-top: 0 !important;
+}
+
+/* 卡片标题 */
+.cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .viewAllLink {
+    font-size: 12px;
+    font-weight: normal;
+    color: #4f46e5;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* 任务状态卡片 */
+.statusCard {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 6%);
+  margin-bottom: 16px;
+}
+
+.statusCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 20px;
+}
+
+.statusCard :global(.ant-card-body) {
+  padding: 16px 20px;
+}
+
+.statusContainer {
+  display: flex;
+  justify-content: space-around;
+  padding: 16px 0;
+}
+
+.statusItem {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.statusDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-bottom: 8px;
+}
+
+.statusCount {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #1a1a1a;
+}
+
+.statusName {
+  font-size: 12px;
+  color: #666;
+}
+
+/* 最近任务卡片 */
+.tasksCard {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 6%);
+}
+
+.tasksCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 20px;
+}
+
+.tasksCard :global(.ant-card-body) {
+  padding: 16px 20px;
+}
+
+/* 快捷入口卡片 */
+.quickCard {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 6%);
+  margin-bottom: 16px;
+}
+
+.quickCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 20px;
+}
+
+.quickCard :global(.ant-card-body) {
+  padding: 16px;
+}
+
+.quickEntries {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quickEntry {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #f9fafb;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #f3f4f6;
+    transform: translateX(4px);
+  }
+}
+
+.quickIconWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  font-size: 20px;
+}
+
+.quickInfo {
+  flex: 1;
+}
+
+.quickName {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #1a1a1a;
+}
+
+.quickDesc {
+  font-size: 12px;
+  color: #666;
+}
+
+.quickArrow {
+  font-size: 14px;
+}
+
+/* 系统信息卡片 */
+.systemCard {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 6%);
+}
+
+.systemCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 20px;
+}
+
+.systemCard :global(.ant-card-body) {
+  padding: 16px 20px;
+}
+
+.systemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.systemInfoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.systemInfoLabel {
+  font-size: 14px;
+  color: #666;
+}
+
+.systemInfoValue {
+  font-size: 14px;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+  .contentRow :global(.ant-col-span-16) {
+    width: 100%;
+  }
+
+  .contentRow :global(.ant-col-span-8) {
+    width: 100%;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .homePage {
+    padding: 16px;
+  }
+
+  .welcomeSection {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .statsRow :global(.ant-col-span-6) {
+    width: 50%;
+  }
+}
