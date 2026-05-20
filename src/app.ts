@@ -201,7 +201,10 @@ export const request = {
     (config: any) => {
       if (config.url?.includes('/auth/login')) return config;
       const token = localStorage.getItem('token');
-      if (token) config.headers = { ...config.headers, Authorization: `Bearer ${token}` };
+      if (token) {
+        config.headers = config.headers || {};
+        Object.assign(config.headers, { Authorization: `Bearer ${token}` });
+      }
       return config;
     },
   ],

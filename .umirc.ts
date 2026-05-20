@@ -85,7 +85,7 @@ export default defineConfig({
   ],
   proxy: {
     '/api': {
-      target: 'http://10.209.222.154:8080',
+      target: 'http://10.128.81.154:8080',
       changeOrigin: true,
       pathRewrite: {
         '^/api': '/api'

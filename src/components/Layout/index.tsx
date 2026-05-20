@@ -496,7 +496,7 @@ export const request = {
             const token = localStorage.getItem('token');
             if (token) {
                 config.headers = config.headers || {};
-                config.headers.Authorization = `Bearer ${token}`;
+                Object.assign(config.headers, { Authorization: `Bearer ${token}` });
                 console.log('已添加Authorization头');
             } else {
                 console.log('未检测到token，不添加Authorization头');

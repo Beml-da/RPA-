@@ -1141,3 +1141,202 @@ export const executionService = {
         });
     }
 };
+
+// ==================== 指标管理接口 ====================
+export const indicatorService = {
+    // 获取指标列表
+    getIndicatorList: async (params: {
+        indicatorName?: string;
+        indicatorCode?: string;
+        page?: number;
+        pageSize?: number;
+    }) => {
+        const token = localStorage.getItem('token');
+        console.log("Indicator List Params:", params);
+        console.log("token=====>", token);
+        return request('/api/indicator/list', {
+            method: 'GET',
+            params: params,
+            headers: {
+                'Authorization': 'Bearer ' + token,
+            },
+        });
+    },
+
+    // 新增指标
+    addIndicator: async (data: {
+        indicatorName: string;
+        indicatorCode: string;
+        indicatorLogic: string;
+        taskId: number;
+    }) => {
+        const token = localStorage.getItem('token');
+        console.log("Add Indicator Data:", data);
+        console.log("token=====>", token);
+        return request('/api/indicator', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token,
+            },
+            data: data,
+        });
+    },
+
+    // 更新指标
+    updateIndicator: async (id: number, data: {
+        indicatorName?: string;
+        indicatorCode?: string;
+        indicatorLogic?: string;
+        taskId?: number;
+        status?: number;
+    }) => {
+        const token = localStorage.getItem('token');
+        console.log("Update Indicator Data:", data);
+        console.log("Indicator ID:", id);
+        console.log("token=====>", token);
+        return request(`/api/indicator/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token,
+            },
+            data: data,
+        });
+    },
+
+    // 删除指标
+    deleteIndicator: async (id: number) => {
+        const token = localStorage.getItem('token');
+        console.log("Delete Indicator ID:", id);
+        console.log("token=====>", token);
+        return request(`/api/indicator/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'Authorization': 'Bearer ' + token,
+            },
+        });
+    },
+
+    // 获取指标详情
+    getIndicatorDetail: async (id: number) => {
+        const token = localStorage.getItem('token');
+        console.log("Get Indicator Detail ID:", id);
+        console.log("token=====>", token);
+        return request(`/api/indicator/${id}`, {
+            method: 'GET',
+            headers: {
+                'Authorization': 'Bearer ' + token,
+            },
+        });
+    },
+
+    // 切换指标状态
+    toggleIndicatorStatus: async (id: number, status: number) => {
+        const token = localStorage.getItem('token');
+        console.log("Toggle Indicator Status - ID:", id, "Status:", status);
+        console.log("token=====>", token);
+        return request(`/api/indicator/${id}/status`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token,
+            },
+            data: { status },
+        });
+    },
+};
+
+// ==================== 审核规则管理接口 ====================
+export const quotaRuleService = {
+    // 获取审核规则列表
+    getQuotaRuleList: async (params: {
+        quotaName?: string;
+        page?: number;
+        pageSize?: number;
+    }) => {
+        const token = localStorage.getItem('token');
+        return request('/api/quota-rule/list', {
+            method: 'GET',
+            params: params,
+            headers: {
+                'Authorization': 'Bearer ' + token,
+            },
+        });
+    },
+
+    // 新增审核规则
+    addQuotaRule: async (data: {
+        quotaName: string;
+        indicatorCodes: string[];
+        conditions?: string;
+        quotaCalculation: string;
+        resultVarName: string;
+        calculatedResult?: string;
+        outputTemplate: string;
+    }) => {
+        const token = localStorage.getItem('token');
+        return request('/api/quota-rule', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token,
+            },
+            data: data,
+        });
+    },
+
+    // 更新审核规则
+    updateQuotaRule: async (id: number, data: {
+        quotaName?: string;
+        indicatorCodes?: string[];
+        conditions?: string;
+        quotaCalculation?: string;
+        resultVarName?: string;
+        calculatedResult?: string;
+        outputTemplate?: string;
+    }) => {
+        const token = localStorage.getItem('token');
+        return request(`/api/quota-rule/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token,
+            },
+            data: data,
+        });
+    },
+
+    // 删除审核规则
+    deleteQuotaRule: async (id: number) => {
+        const token = localStorage.getItem('token');
+        return request(`/api/quota-rule/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'Authorization': 'Bearer ' + token,
+            },
+        });
+    },
+
+    // 获取审核规则详情
+    getQuotaRuleDetail: async (id: number) => {
+        const token = localStorage.getItem('token');
+        return request(`/api/quota-rule/${id}`, {
+            method: 'GET',
+            headers: {
+                'Authorization': 'Bearer ' + token,
+            },
+        });
+    },
+
+    // 执行额度计算（taskId 由前端选择后传入，作为 URL 参数）
+    executeQuotaRule: async (id: number, taskId: number) => {
+        const token = localStorage.getItem('token');
+        return request(`/api/quota-rule/${id}/execute?taskId=${taskId}`, {
+            method: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + token,
+            },
+        });
+    },
+};
